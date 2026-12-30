@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>il pleut, stone study</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#eeeeee">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#eee;color:#231f20;font:16px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+canvas{position:fixed;inset:0;display:block;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}canvas.prise{cursor:grabbing}canvas.lieu{cursor:pointer}canvas.carte{cursor:crosshair}
+.bord{position:fixed;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));pointer-events:none;display:flex;justify-content:space-between;gap:24px}
+.haut{top:max(20px,env(safe-area-inset-top));align-items:center;min-height:44px}.bas{bottom:max(24px,env(safe-area-inset-bottom));align-items:flex-end}
+.phrase{font-size:clamp(22px,2.3vw,34px);line-height:1.15;letter-spacing:-.015em;margin:0 0 8px;max-width:19em;text-wrap:balance}
+.aide{margin:0;max-width:42em;text-wrap:balance}.credit{margin:10px 0 0;font-size:12px;color:#5b5758;max-width:38em}
+.haut span,.mesure{background:#eee;box-shadow:0 0 0 8px #eee}.mesure{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.mesure b{display:block;font-weight:400;font-size:clamp(22px,2.3vw,34px);line-height:1.15;letter-spacing:-.015em}
+button{font:inherit;color:inherit;border:0;cursor:pointer;pointer-events:auto}
+.retour{background:#d0d4d0;height:44px;padding:0 16px}
+.lieu-nom{pointer-events:none;position:fixed;left:0;top:0;background:#d0d4d0;padding:0 12px;height:44px;white-space:nowrap;transition:opacity .25s;will-change:transform}
+.lieu-nom[hidden],.retour[hidden]{display:none}button:focus-visible{outline:2px solid #231f20;outline-offset:3px}
+.fondu{transition:opacity .4s}.efface{opacity:0}
+@media(max-width:640px){.bas{flex-direction:column-reverse;align-items:flex-start;gap:12px}.mesure{text-align:left}.credit{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="bord haut"><span>il pleut</span><button class="retour" hidden>Back to the stone</button></div>
+<div id="noms"></div>
+<div class="bord bas"><div class="fondu" id="texte"><p class="phrase" id="phrase">Loading the stone</p><p class="aide" id="aide"></p><p class="credit" id="credit"></p></div><div class="mesure fondu efface" id="mesure"><span id="quoi"></span><b id="valeur"></b></div></div>
+<noscript>This page needs JavaScript.</noscript><script src="app.js"></script></body></html>
