@@ -2,22 +2,25 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>il pleut, stone study</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#eeeeee">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#eee;color:#231f20;font:16px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+@font-face{font-family:Wotfard;src:url(wotfard.woff2) format("woff2");font-display:block}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#eee;color:#231f20;font:15px/1.4 Wotfard,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 canvas{position:fixed;inset:0;display:block;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}canvas.prise{cursor:grabbing}canvas.lieu{cursor:pointer}canvas.carte{cursor:crosshair}
-.bord{position:fixed;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));pointer-events:none;display:flex;justify-content:space-between;gap:24px}
-.haut{top:max(20px,env(safe-area-inset-top));align-items:center;min-height:44px}.bas{bottom:max(24px,env(safe-area-inset-bottom));align-items:flex-end}
-.phrase{font-size:clamp(22px,2.3vw,34px);line-height:1.15;letter-spacing:-.015em;margin:0 0 8px;max-width:19em;text-wrap:balance}
-.aide{margin:0;max-width:42em;text-wrap:balance}.credit{margin:10px 0 0;font-size:12px;color:#5b5758;max-width:38em}
-.haut span,.mesure{background:#eee;box-shadow:0 0 0 8px #eee}.mesure{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.mesure b{display:block;font-weight:400;font-size:clamp(22px,2.3vw,34px);line-height:1.15;letter-spacing:-.015em}
-button{font:inherit;color:inherit;border:0;cursor:pointer;pointer-events:auto}
-.retour{background:#d0d4d0;height:44px;padding:0 16px}
-.lieu-nom{pointer-events:none;position:fixed;left:0;top:0;background:#d0d4d0;padding:0 12px;height:44px;white-space:nowrap;transition:opacity .25s;will-change:transform}
-.lieu-nom[hidden],.retour[hidden]{display:none}button:focus-visible{outline:2px solid #231f20;outline-offset:3px}
-.fondu{transition:opacity .4s}.efface{opacity:0}
-@media(max-width:640px){.bas{flex-direction:column-reverse;align-items:flex-start;gap:12px}.mesure{text-align:left}.credit{font-size:11px}}
+.bord{position:fixed;left:max(28px,env(safe-area-inset-left));right:max(28px,env(safe-area-inset-right));pointer-events:none;display:flex;justify-content:space-between;gap:28px}
+.haut{top:max(16px,env(safe-area-inset-top));align-items:center;min-height:44px}.bas{bottom:max(26px,env(safe-area-inset-bottom));align-items:flex-end}
+.marque{font-size:20px}.haut nav{display:flex;gap:26px}
+.phrase{font-size:20px;line-height:1.25;margin:0 0 4px}.aide{margin:0;max-width:44em;color:#5b5758;text-wrap:balance}.credit{margin:10px 0 0;font-size:11px;line-height:1.35;color:#6a6667;max-width:44em}
+.mesure{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#5b5758}.mesure b{display:block;font-weight:400;font-size:20px;line-height:1.25;color:#231f20}
+.note{position:fixed;right:max(28px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:15.5em;margin:0;line-height:1.45;pointer-events:none;text-wrap:pretty}
+button{text-shadow:inherit;font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;pointer-events:auto}nav button:hover{opacity:.55}
+.lieu-nom{pointer-events:none;position:fixed;left:0;top:0;padding:0 8px;font-size:17px;white-space:nowrap;transition:color .25s;will-change:transform}.lieu-nom.clair{color:#fff}
+[hidden]{display:none!important}button:focus-visible{outline:1.5px solid currentColor;outline-offset:2px}
+.fondu{transition:opacity .4s}.efface,.dedans .note{opacity:0}
+.pres .haut,.pres .mesure{text-shadow:0 0 3px #eee,0 0 6px #eee,0 0 10px #eee,0 0 16px #eee,0 0 24px #eee}
+@media(max-width:760px){.bas{flex-direction:column-reverse;align-items:flex-start;gap:14px}.mesure{text-align:left}.haut nav{gap:20px}.note{top:max(68px,calc(env(safe-area-inset-top) + 60px));right:auto;left:28px;transform:none;width:auto;max-width:calc(100vw - 56px);font-size:13px;line-height:1.35}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
-<body><div class="bord haut"><span>il pleut</span><button class="retour" hidden>Back to the stone</button></div>
+<body><div class="bord haut"><span class="marque">il pleut.</span><nav><button class="retour" hidden>Back to the stone</button><button id="son" aria-pressed="true">Sound on</button></nav></div>
 <div id="noms"></div>
+<p class="note fondu" id="note" lang="fr" hidden>Ceci est un prototype. C’est l’image qui apparaîtra sur vos écrans. L’idée&nbsp;: nous la pilotons en direct depuis nos machines, et chaque geste, la rotation de la pierre ou la position du curseur, transforme le son.</p>
 <div class="bord bas"><div class="fondu" id="texte"><p class="phrase" id="phrase">Loading the stone</p><p class="aide" id="aide"></p><p class="credit" id="credit"></p></div><div class="mesure fondu efface" id="mesure"><span id="quoi"></span><b id="valeur"></b></div></div>
 <noscript>This page needs JavaScript.</noscript><script src="app.js"></script></body></html>
