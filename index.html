@@ -8,21 +8,21 @@ canvas{position:fixed;inset:0;display:block;touch-action:none;cursor:grab;-webki
 .bord{position:fixed;left:max(28px,env(safe-area-inset-left));right:max(28px,env(safe-area-inset-right));pointer-events:none;display:flex;justify-content:space-between;gap:28px}
 .haut{top:max(16px,env(safe-area-inset-top));align-items:center;min-height:44px}.bas{bottom:max(26px,env(safe-area-inset-bottom));align-items:flex-end}
 .marque{font-size:20px}.haut nav{display:flex;gap:26px}
-.phrase{font-size:20px;line-height:1.25;margin:0 0 4px}.aide{margin:0;max-width:44em;color:#5b5758;text-wrap:balance}.credit{margin:10px 0 0;font-size:11px;line-height:1.35;color:#6a6667;max-width:44em}
+.phrase{font-size:20px;line-height:1.1;margin:0 0 2px}.aide{margin:0;line-height:1.12;max-width:44em;color:#5b5758;text-wrap:balance}.credit{margin:10px 0 0;font-size:11px;line-height:1.35;color:#6a6667;max-width:44em}
 .mesure{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#5b5758}.mesure b{display:block;font-weight:400;font-size:20px;line-height:1.25;color:#231f20}
-.note{position:fixed;right:max(28px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:15.5em;margin:0;line-height:1.45;pointer-events:none;text-wrap:pretty}
+.note{position:fixed;right:max(28px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:15.5em;margin:0;line-height:1.15;pointer-events:none;text-wrap:pretty}
 .proto{position:fixed;left:max(26px,env(safe-area-inset-left));top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;pointer-events:none;letter-spacing:.02em}
 button{text-shadow:inherit;font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;pointer-events:auto}nav button:hover{opacity:.55}
-.lieu-nom{pointer-events:none;position:fixed;left:0;top:0;padding:0 8px;font-size:17px;white-space:nowrap;transition:color .25s;will-change:transform}.lieu-nom.clair{color:#fff}
+.lieu-nom{pointer-events:none;position:fixed;left:0;top:0;padding:0 8px;font-size:17px;white-space:nowrap;color:#fff;will-change:transform}
 [hidden]{display:none!important}button:focus-visible{outline:1.5px solid currentColor;outline-offset:2px}
 .fondu{transition:opacity .4s}.efface,.dedans .note{opacity:0}
 .pres .haut,.pres .mesure,.pres .proto{text-shadow:0 0 3px #eee,0 0 6px #eee,0 0 10px #eee,0 0 16px #eee,0 0 24px #eee}
-@media(max-width:760px){.bas{flex-direction:column-reverse;align-items:flex-start;gap:14px}.mesure{text-align:left}.haut nav{gap:20px}.proto{writing-mode:horizontal-tb;transform:none;left:28px;top:max(62px,calc(env(safe-area-inset-top) + 54px));font-size:13px;line-height:1.35}.note{top:max(84px,calc(env(safe-area-inset-top) + 76px));right:auto;left:28px;transform:none;width:auto;max-width:calc(100vw - 56px);font-size:13px;line-height:1.35}}
+@media(max-width:760px){.bas{flex-direction:column-reverse;align-items:flex-start;gap:14px}.mesure{text-align:left}.haut nav{gap:20px}.proto{writing-mode:horizontal-tb;transform:none;left:28px;top:max(62px,calc(env(safe-area-inset-top) + 54px));font-size:13px;line-height:1.35}.note{top:max(84px,calc(env(safe-area-inset-top) + 76px));right:auto;left:28px;transform:none;width:auto;max-width:calc(100vw - 56px);font-size:13px;line-height:1.15}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
-<body><div class="bord haut"><span class="marque">il pleut.</span><nav><button class="retour" hidden>Back to the stone</button><button id="son" aria-pressed="true">Sound on</button></nav></div>
+<body><div class="bord haut"><span class="marque">il pleut.</span><nav><button class="retour" hidden>Back to the stone</button></nav></div>
 <div id="noms"></div>
 <span class="proto">Prototype</span>
-<p class="note fondu" id="note">A prototype of what will appear on your screens. We control the image live, and every movement transforms the sound.</p>
+<p class="note fondu" id="note">A prototype of what will appear on your screens. It is silent for now: in the final piece, we control the image live and every movement generates sound.</p>
 <div class="bord bas"><div class="fondu" id="texte"><p class="phrase" id="phrase">Loading the stone</p><p class="aide" id="aide"></p><p class="credit" id="credit"></p></div><div class="mesure fondu efface" id="mesure"><span id="quoi"></span><b id="valeur"></b></div></div>
 <noscript>This page needs JavaScript.</noscript><script src="app.js"></script></body></html>
